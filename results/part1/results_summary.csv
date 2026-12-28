@@ -1,0 +1,9 @@
+,,Accuracy,F1,Recall (damage),ROC-AUC
+Test (balanced),A: Random Forest (location),0.694 ± 0.004,0.648 ± 0.005,0.565 ± 0.005,0.745 ± 0.002
+Test (balanced),B1: Simple CNN (image),0.969 ± 0.003,0.968 ± 0.003,0.966 ± 0.004,0.996 ± 0.001
+Test (balanced),B2: EfficientNet (image),0.986 ± 0.002,0.986 ± 0.002,0.981 ± 0.004,0.999 ± 0.000
+Test (balanced),C: Fusion (image + location),0.987 ± 0.001,0.987 ± 0.002,0.984 ± 0.006,0.999 ± 0.000
+Test 2 (imbalanced),A: Random Forest (location),0.528 ± 0.000,0.662 ± 0.000,0.519 ± 0.000,0.586 ± 0.001
+Test 2 (imbalanced),B1: Simple CNN (image),0.970 ± 0.003,0.983 ± 0.002,0.971 ± 0.004,0.996 ± 0.000
+Test 2 (imbalanced),B2: EfficientNet (image),0.976 ± 0.003,0.986 ± 0.002,0.975 ± 0.004,0.998 ± 0.000
+Test 2 (imbalanced),C: Fusion (image + location),0.983 ± 0.003,0.990 ± 0.002,0.983 ± 0.005,0.999 ± 0.000

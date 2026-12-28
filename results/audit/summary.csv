@@ -1,0 +1,3 @@
+Test set,Test images removed as copies,B2 (original test),B2 (de-duplicated test),No-CNN colour stats RF (de-duplicated),B2 on shuffled 16px patches (de-duplicated)
+Test 1 (balanced),1079,0.986,0.972943722943723,0.9189939133548156,0.5988917097939654
+Test 2 (imbalanced),2,0.978375,0.9783714678669667,0.9353053263315829,0.6152805701425357

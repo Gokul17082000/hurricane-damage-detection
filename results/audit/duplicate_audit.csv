@@ -1,0 +1,5 @@
+Split,Images,Copies inside split,Exact copy of train,Near copy of train,Same building as train
+train,10000,5,,,
+val,2000,0,0.0,0.0,0.0
+test,2000,0,1079.0,1079.0,1079.0
+test2,9000,2,0.0,0.0,0.0
