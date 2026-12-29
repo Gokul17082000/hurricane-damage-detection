@@ -40,16 +40,15 @@ Balanced accuracy is used because Test 2 is 89% damage (0.5 = chance). Test 1 sh
 ```
 hurricane-damage-detection/
 ├── notebooks/
-│   ├── 01_pilot_experiment.ipynb          # Quick pilot: RF, EfficientNet, image + location fusion
-│   ├── 02_full_experiment.ipynb           # Model ladder (RF, simple CNN, EfficientNet, fusion), 3 seeds
-│   ├── 03_data_audit_and_shortcut.ipynb   # Duplicate audit, before/after pairs, no-CNN test, scramble test
-│   ├── 04_debiased_model.ipynb            # Blur-augmented training vs original model (seed 42)
-│   └── 05_debiased_more_seeds.ipynb       # Same comparison for seeds 7 and 2024
+│   ├── 01_full_experiment.ipynb           # Model ladder (RF, simple CNN, EfficientNet, fusion), 3 seeds
+│   ├── 02_data_audit_and_shortcut.ipynb   # Duplicate audit, before/after pairs, no-CNN test, scramble test
+│   ├── 03_debiased_model.ipynb            # Blur-augmented training vs original model (seed 42)
+│   └── 04_debiased_more_seeds.ipynb       # Same comparison for seeds 7 and 2024
 ├── results/
-│   ├── part1/            # Notebook 2: results tables, charts, saved models (B2 image-only, C fusion)
-│   ├── audit/            # Notebook 3: duplicate audit, no-CNN results, scramble test, figures
-│   ├── debiased/         # Notebook 4: debiased vs original (seed 42), figures, saved debiased model
-│   └── debiased_seeds/   # Notebook 5: seeds 7 and 2024; combined_3_seeds.csv
+│   ├── part1/            # Notebook 1: results tables, charts, saved models (B2 image-only, C fusion)
+│   ├── audit/            # Notebook 2: duplicate audit, no-CNN results, scramble test, figures
+│   ├── debiased/         # Notebook 3: debiased vs original (seed 42), figures, saved debiased model
+│   └── debiased_seeds/   # Notebook 4: seeds 7 and 2024; combined_3_seeds.csv
 ├── presentation/
 │   └── Hurricane_Damage_Shortcut_Capstone.pptx
 ├── requirements.txt
@@ -62,11 +61,10 @@ All notebooks are designed for **Google Colab** with a **T4 GPU** (*Runtime → 
 
 | Notebook | Runtime | Needs |
 |---|---|---|
-| 01 Pilot | ~15–20 min | — |
-| 02 Full experiment | ~1–1.5 h | — |
-| 03 Data audit | ~15–20 min | `results/part1/model_B2_image_only.keras`, `model_C_fusion.keras` (uploaded when asked) |
-| 04 Debiased model | ~30–40 min | `results/part1/model_B2_image_only.keras` |
-| 05 More seeds | ~45–60 min | — (resumes automatically after a crash) |
+| 01 Full experiment | ~1–1.5 h | — |
+| 02 Data audit | ~15–20 min | `results/part1/model_B2_image_only.keras`, `model_C_fusion.keras` (uploaded when asked) |
+| 03 Debiased model | ~30–40 min | `results/part1/model_B2_image_only.keras` |
+| 04 More seeds | ~45–60 min | — (resumes automatically after a crash) |
 
 To run locally instead: `pip install -r requirements.txt`, then open the notebooks in Jupyter.
 
@@ -84,7 +82,7 @@ To run locally instead: `pip install -r requirements.txt`, then open the noteboo
 - Blur is one image-quality cue; colour and brightness also differ between the two dates.
 - Test-time blur is simulated, not real hazy or cloudy imagery.
 - Flood water appears only in post-storm photos, so it is both a date cue and genuine damage evidence.
-- The seed-42 original model was trained in Notebook 2 (images loaded from disk); seeds 7 and 2024 in Notebook 5 (in memory). Settings are otherwise identical.
+- The seed-42 original model was trained in Notebook 1 (images loaded from disk); seeds 7 and 2024 in Notebook 4 (in memory). Settings are otherwise identical.
 
 ## References
 
