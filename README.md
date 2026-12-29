@@ -40,11 +40,13 @@ Balanced accuracy is used because Test 2 is 89% damage (0.5 = chance). Test 1 sh
 ```
 hurricane-damage-detection/
 ├── notebooks/
+│   ├── 00_dataset_overview.ipynb          # Dataset: source, splits, labels, sample tiles, map, pixel statistics
 │   ├── 01_full_experiment.ipynb           # Model ladder (RF, simple CNN, EfficientNet, fusion), 3 seeds
 │   ├── 02_data_audit_and_shortcut.ipynb   # Duplicate audit, before/after pairs, no-CNN test, scramble test
 │   ├── 03_debiased_model.ipynb            # Blur-augmented training vs original model (seed 42)
 │   └── 04_debiased_more_seeds.ipynb       # Same comparison for seeds 7 and 2024
 ├── results/
+│   ├── eda/              # Notebook 0: split counts, sample tiles, location map, pixel statistics
 │   ├── part1/            # Notebook 1: results tables, charts, saved models (B2 image-only, C fusion)
 │   ├── audit/            # Notebook 2: duplicate audit, no-CNN results, scramble test, figures
 │   ├── debiased/         # Notebook 3: debiased vs original (seed 42), figures, saved debiased model
@@ -61,6 +63,7 @@ All notebooks are designed for **Google Colab** with a **T4 GPU** (*Runtime → 
 
 | Notebook | Runtime | Needs |
 |---|---|---|
+| 00 Dataset overview | ~3–5 min (no GPU needed) | — |
 | 01 Full experiment | ~1–1.5 h | — |
 | 02 Data audit | ~15–20 min | `results/part1/model_B2_image_only.keras`, `model_C_fusion.keras` (uploaded when asked) |
 | 03 Debiased model | ~30–40 min | `results/part1/model_B2_image_only.keras` |
@@ -70,7 +73,7 @@ To run locally instead: `pip install -r requirements.txt`, then open the noteboo
 
 ## Method summary
 
-- **Data:** 23,000 satellite tiles (128 × 128) from Greater Houston after Hurricane Harvey; longitude/latitude parsed from each filename.
+- **Data:** 23,000 satellite tiles (128 × 128) from southeast Texas, including the Houston area, after Hurricane Harvey; longitude/latitude parsed from each filename.
 - **Models:** Random forest (location only), simple CNN from scratch, EfficientNetB0 transfer learning, EfficientNetB0 + location fusion.
 - **Training:** two-stage fine-tuning (head 3 epochs at lr 1e-3, then top 60 layers at lr 1e-4 with early stopping), flips and 90° rotations.
 - **Audit:** MD5 and difference-hash duplicate detection; before/after pairs matched by identical coordinates; random forests on ~40 whole-image statistics; patch-shuffle, blur and grayscale tests on saved models.

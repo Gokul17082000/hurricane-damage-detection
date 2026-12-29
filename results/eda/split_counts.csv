@@ -1,0 +1,6 @@
+split,damage,no_damage,total,% damage
+Train,5000.0,5000.0,10000.0,50.0
+Validation,1000.0,1000.0,2000.0,50.0
+Test 1 (balanced),1000.0,1000.0,2000.0,50.0
+Test 2 (imbalanced),8000.0,1000.0,9000.0,88.9
+All splits,15000.0,8000.0,23000.0,65.2
